@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="gamesearch.js" ></script>
+</head>
+<body>
+    <h1>Upcoming Sports Events</h1>
+    <div id="eventsContainer"></div>
+    <input type="text" id="who" placeholder="Enter Team vs Team">
+    <input type="text" id="season" placeholder="Enter Season">
+    <input type="text" id="when" placeholder="Enter Date">
+    <button onclick="getInputAndSearchEvent()">Submit</button>
+
+
+    <script>
+        async function getInputAndSearchEvent(){
+            const who = document.getElementById("who").value;
+            const when = document.getElementById("when").value;
+            const season = document.getElementById("season").value;
+            var result = await searchEvent(who, when, season)
+            if (result != null && result.event){
+                const event = result.event[0];
+                const container = document.getElementById("eventsContainer");
+                const div = document.createElement("div");
+                div.className = "event-card";
+                div.innerHTML = `
+                    <h3>${event.strEvent}</h3>
+                    <p>League: <img src="${event.strLeagueBadge}" width="30"> ${event.strLeague}</p>
+                    <p>
+                        <img src="${event.strHomeTeamBadge}" width="50"> ${event.strHomeTeam} vs 
+                        <img src="${event.strAwayTeamBadge}" width="50"> ${event.strAwayTeam}
+                    </p>
+                    <p>Date: ${event.dateEvent} | Time: ${event.strTime}</p>
+                `;
+                container.appendChild(div);
+            }
+            
+        }
+        
+        // fetchAllUpcoming().then(events => {
+        //     console.log("Total events collected:", events.length);
+        //     console.log(events);
+
+        //     const container = document.getElementById("eventsContainer");
+
+        //     for (const event of events) {
+        //         const div = document.createElement("div");
+        //         div.className = "event-card";
+        //         div.innerHTML = `
+        //             <h3>${event.strEvent}</h3>
+        //             <p>League: <img src="${event.strLeagueBadge}" width="30"> ${event.strLeague}</p>
+        //             <p>
+        //                 <img src="${event.strHomeTeamBadge}" width="50"> ${event.strHomeTeam} vs 
+        //                 <img src="${event.strAwayTeamBadge}" width="50"> ${event.strAwayTeam}
+        //             </p>
+        //             <p>Date: ${event.dateEvent} | Time: ${event.strTime}</p>
+        //         `;
+        //         container.appendChild(div);
+        //     }
+        // });
+    </script>
+</body>
+</html>
